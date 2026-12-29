@@ -1,0 +1,14 @@
+{
+  "name": "skillforge",
+  "owner": {
+    "name": "SkillForge",
+    "email": "maintainers@skillforge.dev"
+  },
+  "plugins": [
+    {
+      "name": "skillforge",
+      "source": "./",
+      "description": "A collection of reusable AI agent skills."
+    }
+  ]
+}
