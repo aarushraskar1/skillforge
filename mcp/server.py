@@ -102,4 +102,8 @@ def get_domain_catalog(domain:str, offset:int=0, limit:int=50)->dict:
     return {"domain":matches[0]["name"],"total":len(data),"offset":start,"results":data[start:start+size],"has_more":start+size<len(data)}
 
 if __name__=="__main__":
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=int(os.getenv("PORT","3000")))
+    # MCP Python SDK 1.30 configures the bind address via settings, not run() kwargs.
+    mcp.settings.host="0.0.0.0"
+    mcp.settings.port=int(os.getenv("PORT","3000"))
+    mcp.settings.streamable_http_path="/mcp"
+    mcp.run(transport="streamable-http")
