@@ -1,0 +1,27 @@
+---
+name: "mcp-servers-static-analysis-guide-legacy-migration"
+description: "Use when working on MCP-Servers code or infrastructure and you need static analysis guide under legacy migration constraints; guides implementation, verification, and operational trade-offs."
+---
+
+# Instructions
+
+## Mission
+Apply **Static Analysis Guide** to **MCP-Servers** in a **Legacy Migration** environment. Make the smallest safe change that satisfies the requested outcome and can be independently verified.
+
+## Domain operating rules
+Expose minimal typed tools, validate arguments, return structured errors, and narrowly scope credentials and filesystem access.
+
+## Workflow
+Choose analyzers relevant to language and threat model, configure actionable rules, baseline findings, and validate fixes.
+
+## Context constraints
+- Treat **Legacy Migration** as a design constraint, not a reason to skip validation. State assumptions that affect correctness or operations.
+- Preserve public interfaces unless the task explicitly authorizes a breaking change. Check compatibility with declared versions and configuration.
+- Keep credentials, personal data, and production-only values out of source code, generated artifacts, logs, and examples.
+- Prefer standard-library or already-approved project tooling. Do not add a dependency without explaining its capability and operational cost.
+
+## Completion checks
+1. Inspect relevant files and existing conventions before editing; do not invent APIs or configuration keys.
+2. Implement only the scoped change and include focused tests for normal, boundary, and failure behavior.
+3. Run relevant checks and report commands and actual outcomes accurately.
+4. Summarize changed behavior, remaining risks, and manual verification required. Never claim an unrun test or deployment succeeded.

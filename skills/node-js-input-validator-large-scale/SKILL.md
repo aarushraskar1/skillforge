@@ -1,0 +1,27 @@
+---
+name: "node-js-input-validator-large-scale"
+description: "Use when working on Node.js code or infrastructure and you need input validator under large scale constraints; guides implementation, verification, and operational trade-offs."
+---
+
+# Instructions
+
+## Mission
+Apply **Input Validator** to **Node.js** in a **Large Scale** environment. Make the smallest safe change that satisfies the requested outcome and can be independently verified.
+
+## Domain operating rules
+Handle rejected promises, bound streams and queues, use supported runtime APIs, and shut down servers gracefully.
+
+## Workflow
+Define accepted types, ranges, sizes, encodings, and formats at each boundary. Reject invalid values and test adversarial inputs.
+
+## Context constraints
+- Treat **Large Scale** as a design constraint, not a reason to skip validation. State assumptions that affect correctness or operations.
+- Preserve public interfaces unless the task explicitly authorizes a breaking change. Check compatibility with declared versions and configuration.
+- Keep credentials, personal data, and production-only values out of source code, generated artifacts, logs, and examples.
+- Prefer standard-library or already-approved project tooling. Do not add a dependency without explaining its capability and operational cost.
+
+## Completion checks
+1. Inspect relevant files and existing conventions before editing; do not invent APIs or configuration keys.
+2. Implement only the scoped change and include focused tests for normal, boundary, and failure behavior.
+3. Run relevant checks and report commands and actual outcomes accurately.
+4. Summarize changed behavior, remaining risks, and manual verification required. Never claim an unrun test or deployment succeeded.

@@ -1,0 +1,27 @@
+---
+name: "next-js-backup-verifier-security-critical"
+description: "Use when working on Next.js code or infrastructure and you need backup verifier under security critical constraints; guides implementation, verification, and operational trade-offs."
+---
+
+# Instructions
+
+## Mission
+Apply **Backup Verifier** to **Next.js** in a **Security Critical** environment. Make the smallest safe change that satisfies the requested outcome and can be independently verified.
+
+## Domain operating rules
+Separate server and client responsibilities, validate route inputs, handle caching intentionally, and protect server-only secrets.
+
+## Workflow
+Confirm backup coverage, integrity, retention, encryption, and access controls. Perform a restore test and record results.
+
+## Context constraints
+- Treat **Security Critical** as a design constraint, not a reason to skip validation. State assumptions that affect correctness or operations.
+- Preserve public interfaces unless the task explicitly authorizes a breaking change. Check compatibility with declared versions and configuration.
+- Keep credentials, personal data, and production-only values out of source code, generated artifacts, logs, and examples.
+- Prefer standard-library or already-approved project tooling. Do not add a dependency without explaining its capability and operational cost.
+
+## Completion checks
+1. Inspect relevant files and existing conventions before editing; do not invent APIs or configuration keys.
+2. Implement only the scoped change and include focused tests for normal, boundary, and failure behavior.
+3. Run relevant checks and report commands and actual outcomes accurately.
+4. Summarize changed behavior, remaining risks, and manual verification required. Never claim an unrun test or deployment succeeded.

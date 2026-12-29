@@ -1,0 +1,27 @@
+---
+name: "unreal-engine-rollback-planner-legacy-migration"
+description: "Use when working on Unreal-Engine code or infrastructure and you need rollback planner under legacy migration constraints; guides implementation, verification, and operational trade-offs."
+---
+
+# Instructions
+
+## Mission
+Apply **Rollback Planner** to **Unreal-Engine** in a **Legacy Migration** environment. Make the smallest safe change that satisfies the requested outcome and can be independently verified.
+
+## Domain operating rules
+Profile game and render threads, manage asset references, and keep build and packaging settings reproducible.
+
+## Workflow
+Identify reversible and irreversible changes, preserve known-good artifacts and data, define triggers, and rehearse restoration.
+
+## Context constraints
+- Treat **Legacy Migration** as a design constraint, not a reason to skip validation. State assumptions that affect correctness or operations.
+- Preserve public interfaces unless the task explicitly authorizes a breaking change. Check compatibility with declared versions and configuration.
+- Keep credentials, personal data, and production-only values out of source code, generated artifacts, logs, and examples.
+- Prefer standard-library or already-approved project tooling. Do not add a dependency without explaining its capability and operational cost.
+
+## Completion checks
+1. Inspect relevant files and existing conventions before editing; do not invent APIs or configuration keys.
+2. Implement only the scoped change and include focused tests for normal, boundary, and failure behavior.
+3. Run relevant checks and report commands and actual outcomes accurately.
+4. Summarize changed behavior, remaining risks, and manual verification required. Never claim an unrun test or deployment succeeded.

@@ -1,0 +1,27 @@
+---
+name: "elasticsearch-ci-pipeline-optimizer-strict-typing"
+description: "Use when working on Elasticsearch code or infrastructure and you need ci pipeline optimizer under strict typing constraints; guides implementation, verification, and operational trade-offs."
+---
+
+# Instructions
+
+## Mission
+Apply **CI Pipeline Optimizer** to **Elasticsearch** in a **Strict Typing** environment. Make the smallest safe change that satisfies the requested outcome and can be independently verified.
+
+## Domain operating rules
+Map fields explicitly, avoid unbounded mappings, paginate appropriately, and monitor shard and heap pressure.
+
+## Workflow
+Measure pipeline bottlenecks, parallelize independent work, cache reproducible outputs, and preserve trustworthy test signals.
+
+## Context constraints
+- Treat **Strict Typing** as a design constraint, not a reason to skip validation. State assumptions that affect correctness or operations.
+- Preserve public interfaces unless the task explicitly authorizes a breaking change. Check compatibility with declared versions and configuration.
+- Keep credentials, personal data, and production-only values out of source code, generated artifacts, logs, and examples.
+- Prefer standard-library or already-approved project tooling. Do not add a dependency without explaining its capability and operational cost.
+
+## Completion checks
+1. Inspect relevant files and existing conventions before editing; do not invent APIs or configuration keys.
+2. Implement only the scoped change and include focused tests for normal, boundary, and failure behavior.
+3. Run relevant checks and report commands and actual outcomes accurately.
+4. Summarize changed behavior, remaining risks, and manual verification required. Never claim an unrun test or deployment succeeded.
