@@ -129,10 +129,9 @@ def get_skill(skill_name: str) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "10000"))
-    mcp.run(
-        transport="streamable-http",
-        host="0.0.0.0",
-        port=port,
-        streamable_http_path="/mcp",
-    )
+    # MCP SDK 1.x stores HTTP bind settings on the FastMCP instance.
+    # FastMCP.run() in this pinned major version accepts the transport only.
+    mcp.settings.host = "0.0.0.0"
+    mcp.settings.port = int(os.environ.get("PORT", "10000"))
+    mcp.settings.streamable_http_path = "/mcp"
+    mcp.run(transport="streamable-http")
