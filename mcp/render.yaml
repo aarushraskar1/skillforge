@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: skillforge-mcp
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: mcp
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SKILLFORGE_OWNER
+        value: aarushraskar1
+      - key: SKILLFORGE_REPO
+        value: skillforge
+      - key: SKILLFORGE_BRANCH
+        value: main
